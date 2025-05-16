@@ -1,33 +1,65 @@
-# Individuellt projekt grudat25
-### Del 1: Fredag 18/4 kl 12:00, Del 2: Fredag 16/5 kl 12:00
 
-> "The craft of programming begins with empathy, not formatting or languages or tools or algorithms or data structures."<br> - Kent Beck
+# dcflib
 
-[Tips och råd](https://www.youtube.com/watch?v=dzo3TO_v0uk) om projektet. (video)
+**A compact Python library for Discounted Cash Flow (DCF) modeling and valuation.**
 
-Du ska skriva ett litet programbibliotek som kan vara användbart för andra.
-Projektet ska genomföras **individuellt**.
-Observera att ett programbibliotek är kod som används av en annan programmerare, så du ska inte sikta på att göra ett användargränssnitt utan på API, licens, dokumentation och tester. Din användare är en programmerare!
+`dcflib` helps analysts, investors, and developers perform core financial calculations such as NPV, IRR, payback period, WACC, and Monte Carlo simulation for uncertainty modeling.
 
-Du får själv välja om koden ska handla om **matematik**, **fysik** eller **datalogi**.
-Projektet ska innehålla minst ett par hundra rader kod, inklusive testkod.
-(Om projektet är över tusen rader så är det å andra sidan för stort.)
+---
 
-[githut.com/yourbasic/fenwick](https://github.com/yourbasic/fenwick) är ett
-exempel på ett lagom stort projekt.
+## What it does
 
-Det ska finnas ett publikt API, som lämpligen består av ett antal funktioner
-eller kanske en klass med tillhörande metoder. Som vanligt ska det finnas
-både **dokumentation** och **testkod**. Observera att detta är något annat än ett användargränssnitt!
-Din kod ska dessutom uppfylla **de fem grundkraven** i den här
-texten om [mjukvarukonstruktion](http://yourbasic.org/algorithms/your-basic-api/).
+`dcflib` provides:
+- `discounted()`: Calculate the present value of each cashflow using a given discount rate.
+- `npv()`: Calculate Net Present Value of a series of cashflows.
+- `irr()`: Estimate the Internal Rate of Return.
+- `payback_period()`: Find the time needed to break even.
+- `wacc()`: Compute the Weighted Average Cost of Capital.
+- `monte_carlo_dcf()`: Run risk-adjusted DCF simulations.
+- `plot_cashflow()`, `tabulate_cashflow()`: Visualize and summarize results.
+- `plot_monte_carlo_distribution()`, `plot_monte_carlo_paths()`: Visualize the distribution and evolution of simulated cashflows across multiple trials.
+- `generate_cashflow_scenario()`: Generate synthetic cashflow data with deterministic constant growht (useful for testing or baseline projections).
 
-### Inlämning av API och dokumentation
+## Installation
 
-En första version av API och övrig dokumentation ska vara klar till övning 5 och har deadline
-fredag 18/4 kl&nbsp;12:00. På övningen kommer du att få presentera ditt projekt för övriga medlemmar i gruppen.
+### Requirements
+- Python 3.8 or later
+- `numpy`
+- `matplotlib`
 
-### Slutlig inlämning
+Once you have [installed python](https://docs.python.org/3/using/unix.html#getting-and-installing-the-latest-version-of-python), clone the repository and, set up the environment. The example below uses a virtual environment to avoid conflicts with your system Python installation.
+    
+```bash
+    git clone git@gits-15.sys.kth.se:grudat25/nobrant-ovn7.git
+    cd nobrant-ovn7
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install -r requirements.txt
+```
 
-Feedback kommer inom en vecka. Du har sedan tre veckor på dig att slutföra projektet, men det återstår också en övning under dessa veckor.
-**Version 1.0** ska vara incheckat på ditt githubkonto fredag 16/5, kl.&nbsp;12:00.
+## Example usage
+
+```python
+from dcflib import npv, irr, wacc
+
+cashflows = [-1000, 200, 300, 400, 500]
+discount_rate = 0.08
+
+print("NPV:", npv(cashflows, discount_rate))
+print("IRR:", irr(cashflows))
+print("WACC:", wacc(equity=600, debt=400, cost_equity=0.1, cost_debt=0.05, tax_rate=0.2))
+```
+
+See example.py for more examples.
+
+## Roadmap
+* Version numbers adhere to [semantic versioning](http://semver.org/).
+* The next milestone is the full implementation of all core financial functions in `dcflib.py`.
+
+## License
+This project is licensed under the [MIT License](./LICENSE.md).
+
+
+
+
+Emil Nobrant - [nobrant](https://gits-15.sys.kth.se/nobrant).
