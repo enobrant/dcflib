@@ -27,7 +27,7 @@
 - `numpy`
 - `matplotlib`
 
-Once you have [installed python](https://docs.python.org/3/using/unix.html#getting-and-installing-the-latest-version-of-python), clone the repository and, set up the environment. The example below uses a virtual environment to avoid conflicts with your system Python installation.
+Once you have [installed python](https://docs.python.org/3/using/unix.html#getting-and-installing-the-latest-version-of-python), clone the repository, and set up the environment. The example below uses a virtual environment to avoid conflicts with your system Python installation.
     
 ```bash
     git clone git@gits-15.sys.kth.se:grudat25/nobrant-ovn7.git
@@ -53,8 +53,8 @@ print("WACC:", wacc(equity=600, debt=400, cost_equity=0.1, cost_debt=0.05, tax_r
 See example.py for more examples.
 
 ## Roadmap
+* The API of this library is frozen
 * Version numbers adhere to [semantic versioning](http://semver.org/).
-* The next milestone is the full implementation of all core financial functions in `dcflib.py`.
 
 ## License
 This project is licensed under the [MIT License](./LICENSE.md).
