@@ -18,6 +18,9 @@ def discounted(cashflows: list[float], discount_rate: float) -> list[float]:
     discount rate. The cashflows are assumed to occur at equal time intervals,
     starting at t = 0.
 
+    Time complexity:
+        O(n), where n is the number of cashflows.
+
     Args:
         cashflows: A list of cash flows, where the first element is typically the negative initial investment.
         discount_rate: The discount rate per period as a decimal (e.g. 0.10 for 10%).
@@ -35,6 +38,9 @@ def npv(cashflows: list[float], discount_rate: float) -> float:
     discount rate. The cashflows are assumed to occur at equal time intervals,
     starting at t = 0.
 
+    Time complexity:
+        O(n), where n is the number of cashflows.
+
     Args:
         cashflows: A list of cash flows, where the first element is typically the negative initial investment.
         discount_rate: The discount rate per period as a decimal (e.g. 0.10 for 10%).
@@ -50,6 +56,9 @@ def irr(cashflows: list[float], guess: float = 0.1, tol: float = 1e-6, max_iter:
     
     The IRR is the discount rate that makes the Net Present Value (NPV) of
     cashflows equal to zero.
+
+    Time Complexity: 
+        O(n * k), where n is the number of cashflows and k is the number of iterations (max_iter).
 
     Args:
         cashflows: A list of cash flows, where the first element is typically the negative initial investment.
@@ -80,6 +89,9 @@ def irr(cashflows: list[float], guess: float = 0.1, tol: float = 1e-6, max_iter:
 def payback_period(cashflows: list[float], discount_rate: float) -> float:
     """Calculate payback period: the time it takes for cumulative cashflow to become >= 0.
     
+    Time Complexity: 
+        O(n), where n is the number of cashflows.
+
     Args:
         cashflows: A list of cash flows, where the first element is typically the negative initial investment.
     Returns:
@@ -104,6 +116,9 @@ def payback_period(cashflows: list[float], discount_rate: float) -> float:
 def wacc(equity: float, debt: float, cost_equity: float, cost_debt: float, tax_rate: float) -> float:
     """Calculate Weighted Average Cost of Capital (WACC).
     
+    Time Complexity: 
+        O(1)
+
     Args:
         equity: Market value of equity.
         debt: Market value of debt.
@@ -133,6 +148,9 @@ def monte_carlo_dcf(
 ) -> Union[list[float], tuple[list[float], list[list[float]]]]:
     """Run Monte Carlo simulation for DCF valuation using random growth rates sampled from a normal distribution.
     
+    Time Complexity: 
+        O(t * n), where t is forecast_time and n is the number of trials.
+
     Args:
     initial_cashflow: Starting cashflow value for first time period.
     growth: Expected annual growth rate of cashflows (mean of normal distribution).
@@ -161,6 +179,9 @@ def monte_carlo_dcf(
 def plot_cashflow(cashflows: list[float], title: str = "Cashflow Over Time", time_unit: str = "years", cashflow_unit: str = "USD") -> None:
     """Plot the original cashflow over time.
     
+    Time Complexity: 
+        O(n), where n is the number of cashflows (due to plotting each bar).
+
     Args:
         cashflows: A list of cash flows, where the first element is typically the negative initial investment.
         title: Plot title.
@@ -185,6 +206,9 @@ def plot_cashflow(cashflows: list[float], title: str = "Cashflow Over Time", tim
 def tabulate_cashflow(cashflows: list[float], discount_rate: float, title: str = "Cashflow Discounting Table", time_unit: str = "years", cashflow_unit: str = "USD") -> None:
     """Print table of cashflows, discounted value, and cumulative NPV.
     
+    Time Complexity: 
+        O(n), where n is the number of cashflows.
+
     Args:
         cashflows: A list of cash flows, where the first element is typically the negative initial investment.
         discount_rate: Discount rate used to compute present values (as decimal).
@@ -232,6 +256,9 @@ def tabulate_cashflow(cashflows: list[float], discount_rate: float, title: str =
 def plot_monte_carlo_distribution(npvs: list[float], bins: int = 50) -> None:
     """Plot histogram of Monte Carlo simulation NPV results.
     
+    Time Complexity: 
+        O(n), where n is the number of NPV simulations.
+
     Args:
         npvs: List of simulated NPV values from Monte Carlo trials.
         bins: Number of histogram bins to group NPV values.
@@ -263,6 +290,9 @@ def plot_monte_carlo_paths(
 ) -> None:
     """Plot all cashflow paths generated in Monte Carlo simulation.
     
+    Time Complexity: 
+        O(n * t), where n is number of paths and t is forecast time per path.
+
     Args:
         cashflow_paths: List of cashflow paths.
         title: Plot title.
@@ -289,6 +319,9 @@ def plot_monte_carlo_paths(
 def generate_cashflow_scenario(base: float, growth: float, periods: int) -> list[float]:
     """Generate a synthetic growing cashflow scenario with constant growth (primarily used for testing).
     
+    Time Complexity: 
+        O(n), where n is the number of periods.
+
     Args:
         base: Initial cashflow value at period 0.
         growth: Constant growth rate per period (e.g., 0.5 for 5%).
