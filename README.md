@@ -10,15 +10,17 @@
 ## What it does
 
 `dcflib` provides:
-- `discounted()`: Calculate the present value of each cashflow using a given discount rate.
-- `npv()`: Calculate Net Present Value of a series of cashflows.
-- `irr()`: Estimate the Internal Rate of Return.
-- `payback_period()`: Find the time needed to break even.
-- `wacc()`: Compute the Weighted Average Cost of Capital.
-- `monte_carlo_dcf()`: Run risk-adjusted DCF simulations.
-- `plot_cashflow()`, `tabulate_cashflow()`: Visualize and summarize results.
-- `plot_monte_carlo_distribution()`, `plot_monte_carlo_paths()`: Visualize the distribution and evolution of simulated cashflows across multiple trials.
-- `generate_cashflow_scenario()`: Generate synthetic cashflow data with deterministic constant growht (useful for testing or baseline projections).
+- `discounted(cashflows: list[float], discount_rate: float) -> list[float]`: Calculate the present value of each cashflow using a given discount rate.
+- `npv(cashflows: list[float], discount_rate: float) -> float`: Calculate Net Present Value of a series of cashflows.
+- `irr(cashflows: list[float], guess: float = 0.1, tol: float = 1e-6, max_iter: int = 1000) -> float`: Estimate the Internal Rate of Return.
+- `payback_period(cashflows: list[float], discount_rate: float) -> float`: Find the time needed to break even.
+- `wacc(equity: float, debt: float, cost_equity: float, cost_debt: float, tax_rate: float) -> float`: Compute the Weighted Average Cost of Capital.
+- `monte_carlo_dcf(initial_cashflow: float, growth: float, std_growth: float, discount_rate: float, forecast_time: int = 5, trials: int = 1000, return_paths: bool = False) -> Union[list[float], tuple[list[float], list[list[float]]]]`: Run risk-adjusted DCF simulations.
+- `plot_cashflow(cashflows: list[float], title: str = "Cashflow Over Time", time_unit: str = "years", cashflow_unit: str = "USD") -> None`, `tabulate_cashflow(cashflows: list[float], discount_rate: float, title: str = "Cashflow Discounting Table", time_unit: str = "years", cashflow_unit: str = "USD") -> None`: Visualize and summarize results.
+- `plot_monte_carlo_distribution(npvs: list[float], bins: int = 50) -> None`, `plot_monte_carlo_paths(cashflow_paths: list[list[float]], title: str = "Monte Carlo Cashflow Paths", time_unit: str = "Years", cashflow_unit: str = "USD") -> None:`: Visualize the distribution and evolution of simulated cashflows across multiple trials.
+- `generate_cashflow_scenario(base: float, growth: float, periods: int) -> list[float]`: Generate synthetic cashflow data with deterministic constant growht (useful for testing or baseline projections).
+
+
 
 ## Installation
 
